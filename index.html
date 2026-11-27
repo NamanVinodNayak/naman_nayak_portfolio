@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naman Nayak | Python Automation &amp; ITV Engineer</title>
+  <meta name="description" content="Portfolio of Naman Nayak, Python Automation Test Engineer and Integration Test &amp; Verification (ITV) Engineer in safety-critical CBTC railway signalling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 3D background (Three.js, drawn by effects.js) and scroll progress bar -->
+<canvas class="bg3d" id="bg3d" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Scroll rail: sections are stations; the train shows how far down the line you are -->
+<nav class="rail-nav" id="railNav" aria-label="Page sections">
+  <div class="rail-line"></div>
+  <a class="rail-station" href="#top"><span class="rail-dot"></span><span class="rail-label">START</span></a>
+  <a class="rail-station" href="#about"><span class="rail-dot"></span><span class="rail-label">ABOUT</span></a>
+  <a class="rail-station" href="#network"><span class="rail-dot"></span><span class="rail-label">NETWORK</span></a>
+  <a class="rail-station" href="#skills"><span class="rail-dot"></span><span class="rail-label">SKILLS</span></a>
+  <a class="rail-station" href="#journey"><span class="rail-dot"></span><span class="rail-label">JOURNEY</span></a>
+  <a class="rail-station" href="#projects"><span class="rail-dot"></span><span class="rail-label">PROJECTS</span></a>
+  <a class="rail-station" href="#certifications"><span class="rail-dot"></span><span class="rail-label">CERTS</span></a>
+  <a class="rail-station" href="#contact"><span class="rail-dot"></span><span class="rail-label">CONTACT</span></a>
+  <div class="rail-train" id="railTrain" aria-hidden="true">
+    <svg viewBox="0 0 24 14">
+      <rect x="1" y="3" width="17" height="8" rx="2" fill="#2b7de9"/>
+      <path d="M18 4 L23 7 L18 10 Z" fill="#2b7de9"/>
+      <rect x="3" y="4.5" width="4" height="3" fill="#0a1222"/>
+      <circle cx="22" cy="7" r="1.2" fill="#fff3c4"/>
+      <circle cx="2" cy="7" r="1" fill="#ff5470"/>
+      <rect x="0" y="12" width="24" height="1" fill="#b8c4d6"/>
+    </svg>
+  </div>
+</nav>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="top-nav">
+  <a href="#top" class="logo" aria-label="naman_nayak_portfolio"><span class="lamp"></span><span><span id="logoTyped"></span><span class="cursor">_</span></span></a>
+  <nav class="nav-links" id="menu">
+    <a href="#about">About</a>
+    <a href="#network">Network</a>
+    <a href="#skills">Skills</a>
+    <a href="#journey">Journey</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+    <a href="Naman_Nayak_Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a>
+  </nav>
+  <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <p class="eyebrow">// welcome to platform 1</p>
+    <h1>Naman <span>Nayak</span></h1>
+    <h2 class="role">Python Automation Test Engineer<br>Integration Test &amp; Verification <em>|</em> V&amp;V</h2>
+    <p class="tagline">I validate safety-critical <strong>SIL 4 CBTC</strong> railway signalling systems and build <strong>pytest-bdd</strong> automation so trains, wayside controllers, and simulators stay in sync.</p>
+
+    <div class="terminal-line">
+      <span class="prompt">$</span> <span id="typed"></span><span class="caret"></span>
+    </div>
+
+    <div class="cta">
+      <a href="#projects" class="btn primary">View projects</a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- Railway scene: track, signals, platform, telegraph poles and a passing train -->
+  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="beam" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffb547" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#ffb547" stop-opacity="0"/>
+      </linearGradient>
+      <pattern id="sleepers" width="18" height="20" patternUnits="userSpaceOnUse">
+        <rect width="8" height="20" fill="#4a3b2a"/>
+      </pattern>
+    </defs>
+
+    <!-- distant hills and ground -->
+    <path class="hills" d="M0 215 Q120 150 260 200 T520 185 T820 205 T1060 170 T1200 200 V300 H0 Z"/>
+    <rect class="ground" x="0" y="240" width="1200" height="60"/>
+
+    <!-- telegraph poles and wire -->
+    <path class="wire" d="M0 108 Q150 116 300 108 T600 108 T900 108 T1200 108"/>
+    <g class="post-group">
+      <rect class="post" x="297" y="104" width="6" height="136"/>
+      <rect class="post" x="285" y="104" width="30" height="4"/>
+      <rect class="post" x="617" y="104" width="6" height="136"/>
+      <rect class="post" x="605" y="104" width="30" height="4"/>
+      <rect class="post" x="1117" y="104" width="6" height="136"/>
+      <rect class="post" x="1105" y="104" width="30" height="4"/>
+    </g>
+
+    <!-- signals: 3-aspect CBTC/block signalling synchronized with the train -->
+    <g class="signal" transform="translate(150 0)">
+      <rect class="post" x="-2" y="138" width="4" height="102"/>
+      <rect class="head" x="-8" y="100" width="16" height="38" rx="3"/>
+      <circle class="lamp sig1-red" cx="0" cy="108" r="3.5"/>
+      <circle class="lamp sig1-yellow" cx="0" cy="119" r="3.5"/>
+      <circle class="lamp sig1-green" cx="0" cy="130" r="3.5"/>
+    </g>
+    <g class="signal" transform="translate(460 0)">
+      <rect class="post" x="-2" y="138" width="4" height="102"/>
+      <rect class="head" x="-8" y="100" width="16" height="38" rx="3"/>
+      <circle class="lamp sig2-red" cx="0" cy="108" r="3.5"/>
+      <circle class="lamp sig2-yellow" cx="0" cy="119" r="3.5"/>
+      <circle class="lamp" cx="0" cy="130" r="3.5"/>
+    </g>
+    <g class="signal" transform="translate(1060 0)">
+      <rect class="post" x="-2" y="138" width="4" height="102"/>
+      <rect class="head" x="-8" y="100" width="16" height="38" rx="3"/>
+      <circle class="lamp platform-sig-red" cx="0" cy="108" r="3.5"/>
+      <circle class="lamp platform-sig-yellow" cx="0" cy="119" r="3.5"/>
+      <circle class="lamp platform-sig-green" cx="0" cy="130" r="3.5"/>
+    </g>
+
+    <!-- platform -->
+    <rect class="platform" x="680" y="196" width="300" height="40"/>
+    <rect class="platform-edge" x="680" y="196" width="300" height="5"/>
+    <text class="platform-text" x="830" y="188" text-anchor="middle">PLATFORM 1</text>
+
+    <!-- track bed: sleepers and rails -->
+    <rect x="0" y="246" width="1200" height="20" fill="url(#sleepers)"/>
+    <rect class="rail" x="0" y="248" width="1200" height="3"/>
+    <rect class="rail" x="0" y="258" width="1200" height="3"/>
+
+    <!-- passing train -->
+    <g class="train">
+      <polygon class="beam" points="236,216 360,190 360,250 236,228"/>
+      <rect class="car" x="0" y="184" width="222" height="58" rx="8"/>
+      <path class="nose" d="M222 196 Q236 200 236 214 L236 232 Q236 242 222 242 Z"/>
+      <rect class="stripe" x="0" y="226" width="222" height="6"/>
+      <rect class="window" x="16" y="196" width="36" height="22" rx="3"/>
+      <rect class="window" x="62" y="196" width="36" height="22" rx="3"/>
+      <rect class="window" x="108" y="196" width="36" height="22" rx="3"/>
+      <rect class="window" x="154" y="196" width="36" height="22" rx="3"/>
+      <circle class="headlight" cx="232" cy="222" r="3.5"/>
+      <circle class="wheel" cx="36" cy="246" r="6"/>
+      <circle class="wheel" cx="110" cy="246" r="6"/>
+      <circle class="wheel" cx="186" cy="246" r="6"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <p class="section-title">about_me</p>
+  <h3 class="heading">Verifying the railway, one test at a time</h3>
+
+  <div class="about-grid">
+    <div class="about reveal">
+      <p>I'm a <strong>Python Automation Test and ITV Engineer</strong> with 3.5+ years of experience validating safety-critical (<strong>SIL 4</strong>) distributed <strong>SelTrac CBTC</strong> railway signalling systems across VOBC, Zone Controller, and ATS.</p>
+      <p>I design modular <strong>pytest and pytest-bdd (Gherkin)</strong> frameworks, drive Linux/VMware Environmental Simulators over <strong>TCP/IP sockets</strong>, and run unattended <strong>Jenkins CI/CD</strong> regression suites that cut post-build feedback from 3 days to 4 hours.</p>
+      <p>Across STLC and the V-Model under <strong>CENELEC EN 50126 / 50128 / 50129</strong>, I manage requirements traceability in <strong>IBM DOORS</strong>, triage failures with <strong>Wireshark</strong> and Linux logs, and track defects in <strong>Jira and ClearQuest</strong>.</p>
+
+      <div class="stats">
+        <div class="stat tilt" data-tilt><b>3.5+</b><span>years in rail ITV</span></div>
+        <div class="stat tilt" data-tilt><b>3d &rarr; 4h</b><span>CI feedback loop</span></div>
+        <div class="stat tilt" data-tilt><b>SIL 4</b><span>EN 50126/28/29</span></div>
+      </div>
+    </div>
+
+    <div class="code-window reveal tilt" data-tilt>
+      <div class="code-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span>test_cbtc_authority.py</span>
+      </div>
+<pre><span class="tk-k">import</span> pytest
+<span class="tk-k">from</span> cbtc.sim <span class="tk-k">import</span> EnvSimulator
+
+<span class="tk-c"># Validate Movement Authority across VOBC &amp; Zone Controller</span>
+<span class="tk-d">@pytest.mark.parametrize</span>(<span class="tk-s">"zone, tsr_active, expected"</span>, [
+    (<span class="tk-s">"ZC_01"</span>, <span class="tk-k">False</span>, <span class="tk-s">"MA_GRANTED"</span>),
+    (<span class="tk-s">"ZC_01"</span>, <span class="tk-k">True</span>,  <span class="tk-s">"TSR_ENFORCED"</span>),
+])
+<span class="tk-k">def</span> <span class="tk-f">test_movement_authority</span>(zone, tsr_active, expected):
+    es = EnvSimulator.connect(<span class="tk-s">"tcp://es-linux:5001"</span>)
+    es.set_tsr(zone, active=tsr_active)
+    <span class="tk-k">assert</span> es.query_vobc(zone).state == expected</pre>
+      <div class="code-output">
+        <div>collected 2 items</div>
+        <div>tests/cbtc/test_cbtc_authority.py <span class="pass">..</span>&nbsp;&nbsp;[100%]</div>
+        <div class="pass">========== 2 passed in 0.18s ==========</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NETWORK (animated plan view) ============ -->
+<section id="network">
+  <p class="section-title">network</p>
+  <h3 class="heading">Live line: trains in motion</h3>
+
+  <div class="net-panel reveal">
+    <div class="net-bar">
+      <span>UP / DN LINES &middot; CROSSOVER &middot; CBTC MOVEMENT AUTHORITY</span>
+      <span>TRAINS ON LINE <b id="hudTrains">4</b></span>
+    </div>
+    <canvas id="netCanvas" role="img" aria-label="CBTC control panel: two parallel lines UP and DN with a crossover switch in the middle, four trains with moving-block movement authority and interlocked switch routing"></canvas>
+    <div class="net-legend">
+      <span><i style="background:#2b7de9"></i>UP 501</span>
+      <span><i style="background:#4cc9f0"></i>UP 502</span>
+      <span><i style="background:#ffb547"></i>DN 173</span>
+      <span><i style="background:#ff5470"></i>DN 174</span>
+      <span><i style="background:#3ddc97"></i>MA clear</span>
+      <span><i style="background:#ff5470"></i>Braking</span>
+      <span id="boost">SCROLL BOOST &times;1.00</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <p class="section-title">skills</p>
+  <h3 class="heading">Tools of the trade</h3>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal tilt" data-tilt>
+      <h4>RAIL &amp; CBTC DOMAIN</h4>
+      <div class="chips">
+        <span class="chip">SelTrac CBTC</span>
+        <span class="chip">ATC (ATP / ATO / ATS)</span>
+        <span class="chip">VOBC &amp; Zone Controller</span>
+        <span class="chip">Movement Authority</span>
+        <span class="chip">Train Separation &amp; TSR</span>
+        <span class="chip">SIL 4 (EN 50126 / 28 / 29)</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal tilt" data-tilt>
+      <h4>ITV &amp; VERIFICATION</h4>
+      <div class="chips">
+        <span class="chip">System &amp; Integration Testing</span>
+        <span class="chip">V-Model &amp; STLC</span>
+        <span class="chip">FAT Build Cycles</span>
+        <span class="chip">IBM DOORS (RTM)</span>
+        <span class="chip">Jira &amp; ClearQuest</span>
+        <span class="chip">Wireshark &amp; TCP/IP</span>
+        <span class="chip">Linux / VMware Simulators</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal tilt" data-tilt>
+      <h4>PYTHON AUTOMATION</h4>
+      <div class="chips">
+        <span class="chip">Python (OOP)</span>
+        <span class="chip">pytest &amp; pytest-bdd</span>
+        <span class="chip">Gherkin / BDD</span>
+        <span class="chip">Selenium WebDriver</span>
+        <span class="chip">FastAPI &amp; REST APIs</span>
+        <span class="chip">Jenkins CI/CD</span>
+        <span class="chip">Git &amp; Artifactory</span>
+        <span class="chip">pytest-html &amp; Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey">
+  <p class="section-title">journey</p>
+  <h3 class="heading">Stations along the way</h3>
+
+  <div class="timeline">
+    <article class="stop reveal">
+      <div class="when">JUN 2024 &mdash; PRESENT</div>
+      <h4>Automation Test Engineer</h4>
+      <div class="org">L&amp;T Technology Services &middot; Client: Hitachi Rail GTS, Canada</div>
+      <ul>
+        <li>Build and maintain a modular OOP pytest-bdd (Gherkin) framework and DUAT line regression suite for SelTrac CBTC</li>
+        <li>Drive the SelTrac Environmental Simulator over Python TCP sockets on Linux/VMware to validate Movement Authority, train separation, and TSR</li>
+        <li>Integrate suites into Jenkins CI/CD with pytest-html reporting, cutting post-build feedback from 3 days to 4 hours</li>
+      </ul>
+    </article>
+
+    <article class="stop reveal">
+      <div class="when">DEC 2022 &mdash; MAY 2024</div>
+      <h4>Integration Test &amp; Verification (ITV) Engineer</h4>
+      <div class="org">L&amp;T Technology Services &middot; Client: Thales GTS</div>
+      <ul>
+        <li>Verified SIL 4 CBTC functions across VOBC, Zone Controller, and ATS during Factory Acceptance Test (FAT) build cycles</li>
+        <li>Built a rule-driven Python scenario generator and pre-check utilities, cutting manual pre-build preparation time by 75%</li>
+        <li>Maintained bi-directional traceability in IBM DOORS and managed defects across Jira and ClearQuest</li>
+      </ul>
+    </article>
+
+    <article class="stop reveal">
+      <div class="when">JUL 2018 &mdash; AUG 2022</div>
+      <h4>B.E. in Information Science</h4>
+      <div class="org">CMR Institute of Technology, Bengaluru</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <p class="section-title">projects</p>
+  <h3 class="heading">Recent work</h3>
+
+  <div class="projects-grid">
+    <article class="project reveal tilt" data-tilt>
+      <div class="sig"><span class="lamp small"></span> STATUS: PASSED</div>
+      <h4>SelTrac CBTC pytest-bdd Suite</h4>
+      <p>Modular OOP pytest-bdd framework and DUAT regression suite driving the Environmental Simulator over Python TCP sockets, integrated into Jenkins CI/CD for 4-hour post-build feedback.</p>
+      <div class="tags"><span>Python</span><span>pytest-bdd</span><span>TCP/IP</span><span>Jenkins</span></div>
+    </article>
+
+    <article class="project reveal tilt" data-tilt>
+      <div class="sig"><span class="lamp small"></span> STATUS: PASSED</div>
+      <h4>Scenario Generator &amp; Pre-Check Tools</h4>
+      <p>Rule-driven Python generator and dataset validation utilities that turn input conditions into traceable Gherkin verification scenarios, cutting pre-build prep time by 75%.</p>
+      <div class="tags"><span>Python</span><span>Gherkin</span><span>CBTC</span><span>FAT</span></div>
+    </article>
+
+    <article class="project reveal tilt" data-tilt>
+      <div class="sig"><span class="lamp small"></span> STATUS: PASSED</div>
+      <h4>Inventory API &amp; UI Test Automation</h4>
+      <p>FastAPI &amp; PostgreSQL app with token auth, paired with pytest REST API checks and Selenium WebDriver (POM) UI tests verifying end-to-end stock consistency.</p>
+      <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Selenium</span><span>pytest</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section id="certifications">
+  <p class="section-title">certifications</p>
+  <h3 class="heading">Certifications</h3>
+
+  <div class="projects-grid">
+    <article class="project reveal tilt" data-tilt>
+      <div class="sig"><span class="lamp small"></span> COMPLETED</div>
+      <h4>Selenium Python Automation Testing and Frameworks</h4>
+      <p>Coursera certification in Selenium WebDriver automation testing and framework design with Python.</p>
+      <div class="tags"><span>Coursera</span><span>Selenium</span><span>Python</span></div>
+    </article>
+
+    <article class="project reveal tilt" data-tilt>
+      <div class="sig"><span class="lamp small"></span> COMPLETED</div>
+      <h4>Python API Development with FastAPI</h4>
+      <p>Coursework in building and testing RESTful APIs with Python and FastAPI.</p>
+      <div class="tags"><span>FastAPI</span><span>Python</span><span>REST API</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <p class="section-title">contact</p>
+  <h3 class="heading">Next departure</h3>
+
+  <div class="board reveal tilt" data-tilt>
+    <div class="board-head">
+      <span>DEPARTURES</span>
+      <span class="flicker">ALL SIGNALS GREEN</span>
+    </div>
+    <div class="board-row">
+      <span>EMAIL</span>
+      <span class="copy-wrap">
+        <span class="copy-text" id="emailText">namanvinodnayak19@gmail.com</span>
+        <button type="button" class="copy-btn" id="copyEmail" aria-label="Copy email address" title="Copy email">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </span>
+      <span class="status" id="emailStatus">ON TIME</span>
+    </div>
+    <div class="board-row">
+      <span>PHONE</span>
+      <a href="tel:+918296075636">+91-8296075636</a>
+      <span class="status">BOARDING</span>
+    </div>
+    <div class="board-row">
+      <span>GITHUB</span>
+      <a href="https://github.com/NamanVinodNayak" target="_blank" rel="noopener">github.com/NamanVinodNayak</a>
+      <span class="status">BOARDING</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Designed &amp; built by Naman Nayak &middot; <span id="year"></span></p>
+  <p class="mono">while (true) { verify(); }</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="effect.js"></script>
+<script src="network.js"></script>
+</body>
+</html>
